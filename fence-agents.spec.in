@@ -82,6 +82,7 @@ fence-agents-sanbox2 \\
 fence-agents-sbd \\
 fence-agents-scsi \\
 fence-agents-shelly \\
+fence-agents-elfvirt \\
 fence-agents-vbox \\
 fence-virt \\
 fence-agents-vmware \\
@@ -1013,6 +1014,18 @@ Fence agent for Oracle VM provider.
 %files ovm
 %{_sbindir}/fence_ovm
 %{_mandir}/man8/fence_ovm.8*
+
+%package elfvirt
+License: GPL-2.0-or-later AND LGPL-2.0-or-later
+Summary: Fence agent for ElfVirt
+Requires: python3-requests
+Requires: fence-agents-common = %{version}-%{release}
+BuildArch: noarch
+%description elfvirt
+Fence agent for ElfVirt KVM virtual machines.
+%files elfvirt
+%{_sbindir}/fence_elfvirt
+%{_mandir}/man8/fence_elfvirt.8*
 
 # skipped from allfenceagents
 %package pve
